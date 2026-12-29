@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VikzyCrash - MAIN</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#000;color:white}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px) rotate(-2deg)}40%{transform:translateX(10px) rotate(2deg)}60%{transform:translateX(-10px)}80%{transform:translateX(10px)}}
+@keyframes flashRed{0%{background:#ff0000}100%{background:#000}}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.3)}100%{transform:scale(1)}}
+@keyframes grad{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.shake{animation:shake .4s}
+.flash{background:#ff0000 !important}
+.hero{text-align:center;padding:20px 14px;background:linear-gradient(135deg,#1a0000,#0a001a,#000033);background-size:200% 200%;animation:grad 6s ease infinite;border-bottom:1px solid #333}
+.hero-logo{width:100px;height:100px;margin:0 auto 10px;border-radius:30px;overflow:hidden;border:3px solid #ff0000;box-shadow:0 0 25px #ff0000}
+.hero-logo img{width:100%;height:100%;object-fit:cover}
+.hero h1{font-size:36px;font-weight:900;background:linear-gradient(90deg,#ff0000,#fff,#ff0000);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:grad 2s linear infinite}
+.tabs{display:flex;gap:8px;padding:12px;overflow-x:auto;white-space:nowrap}
+.tabs label{flex:0 0 auto;padding:12px 14px;background:#1a1a1a;color:#ccc;border-radius:18px;font-weight:900;font-size:12px}
+input[name="tab"]{display:none}
+.page{display:none;padding:0 16px 30px}
+#r1:checked ~ .tabs label[for="r1"],#r2:checked ~ .tabs label[for="r2"],#r3:checked ~ .tabs label[for="r3"],#r4:checked ~ .tabs label[for="r4"],#r5:checked ~ .tabs label[for="r5"],#r6:checked ~ .tabs label[for="r6"]{background:white;color:black}
+#r1:checked ~ .pages #p1{display:block}
+#r2:checked ~ .pages #p2{display:block}
+#r3:checked ~ .pages #p3{display:block}
+#r4:checked ~ .pages #p4{display:block}
+#r5:checked ~ .pages #p5{display:block}
+#r6:checked ~ .pages #p6{display:block}
+.box{background:#111;border:1px solid #2a2a2a;border-radius:18px;padding:16px;margin-bottom:12px}
+input,select{width:100%;padding:13px;border-radius:12px;background:#1a1a1a;border:1px solid #333;color:white;margin:6px 0 12px;outline:none}
+.btn{width:100%;padding:15px;border:none;border-radius:13px;font-weight:900;font-size:14px;margin-bottom:10px}
+.bugbtn{background:#1a1a1a;border:1px solid #333;color:white;padding:15px;border-radius:15px;width:100%;text-align:left;margin-bottom:10px;font-size:14px;font-weight:900}
+#map{height:200px;background:#0a1a0a;border:1px solid green;border-radius:14px;position:relative;display:none;margin-top:10px;background-image:linear-gradient(#1a2a1a 1px,transparent 1px),linear-gradient(90deg,#1a2a1a 1px,transparent 1px);background-size:25px 25px}
+#dot{position:absolute;width:20px;height:20px;background:red;border-radius:50%;box-shadow:0 0 20px red;top:50%;left:50%}
+#termBox{background:black;border:1px solid green;color:#00ff00;padding:14px;border-radius:14px;font-family:monospace;font-size:12px;line-height:1.7;min-height:120px}
+#notif{display:none;background:white;color:black;border-radius:15px;padding:14px;margin-top:10px}
+#gamePP{width:130px;height:130px;border-radius:50%;overflow:hidden;border:4px solid #ff0000;box-shadow:0 0 30px #ff0000;margin:10px auto;cursor:pointer}
+#gamePP img{width:100%;height:100%;object-fit:cover}
+#gamePP:active{animation:pop .2s}
+#animBox{height:220px;background:#050510;border:1px solid #333;border-radius:16px;position:relative;overflow:hidden;margin-top:10px}
+.animDot{position:absolute;width:12px;height:12px;border-radius:50%}
+</style>
+</head>
+<body>
+
+<div class="hero">
+<div class="hero-logo"><img src="https://github.com/vikxzy67.png"></div>
+<h1>VIKZYCRASH</h1>
+<p style="font-size:11px;color:#aaa;letter-spacing:3px">VERSI MAIN • BY VIKXZY</p>
+<p style="margin-top:8px"><span style="background:#0a1a0a;border:1px solid green;color:#00ff00;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:900">● ONLINE - TAP SEMUA TOMBOL!</span></p>
+</div>
+
+<input type="radio" name="tab" id="r1" checked>
+<input type="radio" name="tab" id="r2">
+<input type="radio" name="tab" id="r3">
+<input type="radio" name="tab" id="r4">
+<input type="radio" name="tab" id="r5">
+<input type="radio" name="tab" id="r6">
+
+<div class="tabs">
+<label for="r1">💥 BUG - MAIN</label>
+<label for="r2">📡 GPS</label>
+<label for="r3">💻 TERMINAL</label>
+<label for="r4">💸 BANK</label>
+<label for="r5">❤️ SEHAT</label>
+<label for="r6">🎮 GAME</label>
+</div>
+
+<div class="pages">
+
+<!-- BUG -->
+<div class="page" id="p1">
+<div class="box"><b>🎯 ISI DULU, BARU PENCET BUG</b><br><br>Nomor:<input id="nomor" placeholder="62858xxxx"><br>Pesan:<input id="pesan" placeholder="woi kena bug..."></div>
+<button class="bugbtn" onclick="mainBug('CRASH WA')">💥 BUG CRASH WA<br><span style="font-size:11px;color:#888;font-weight:400">Pencet -> HP geter + layar goyang</span></button>
+<button class="bugbtn" onclick="mainBug('RESET HP')">🔄 BUG RESET HP<br><span style="font-size:11px;color:#888;font-weight:400">Pencet -> Layar kedip + geter keras</span></button>
+<button class="bugbtn" onclick="mainBug('SYAM MODE')">👑 BUG SYAM MODE<br><span style="font-size:11px;color:#888;font-weight:400">Pencet -> Paling ganas!</span></button>
+<div id="hasilBug" style="display:none;background:#111;border:1px solid #333;padding:14px;border-radius:14px;text-align:center"><h2 id="judulBug">MENGIRIM...</h2><p id="isiBug" style="color:#aaa;font-size:13px;margin-top:8px"></p></div>
+</div>
+
+<!-- GPS -->
+<div class="page" id="p2">
+<div class="box"><b>📡 GPS TRACKER</b><br><br>Nomor:<input id="nomorGps" placeholder="62858xxxx"><button class="btn" style="background:white;color:black" onclick="mainGps()">📡 LACAK SEKARANG - PENCET!</button>
+<div id="map"><div id="dot"></div></div>
+<div id="infoGps" style="display:none;margin-top:10px;background:#111;padding:12px;border-radius:12px;font-size:13px"></div></div>
+</div>
+
+<!-- TERMINAL -->
+<div class="page" id="p3">
+<div class="box"><b>💻 TERMINAL HACKER</b><div id="termBox" style="margin-top:10px">VIKZYCRASH TERMINAL<br>root@vikxzy:~$ _<br><span style="color:#888">Pencet tombol bawah buat mulai!</span></div>
+<button class="btn" style="background:#00ff00;color:black;margin-top:12px" onclick="document.getElementById('termBox').innerHTML='VIKZYCRASH TERMINAL<br>> Menghubungkan... OK ✅<br>> Bypass firewall... OK ✅<br>> Mencari target... DITEMUKAN ✅<br>> Mengirim payload... 100% ✅<br>> AKSES DITERIMA! 😂<br>> Ini cuma visual, santai!<br>root@vikxzy:~$ _'; if(navigator.vibrate) navigator.vibrate(200);">▶ MULAI HACKING - PENCET!</button></div>
+</div>
+
+<!-- BANK -->
+<div class="page" id="p4">
+<div class="box"><b>💸 FAKE NOTIF BANK - SETTING DUIT LU</b><br><br>Bank:<select id="bank"><option>DANA</option><option>BRI - BRImo</option><option>BCA</option><option>GoPay</option></select>
+Nominal (ketik angka):<input id="nominal" type="number" placeholder="10000000">
+Pengirim:<input id="pengirim" value="VIKXZY STORE">
+<button class="btn" style="background:#00c853;color:white" onclick="var b=document.getElementById('bank').value; var n=document.getElementById('nominal').value; if(!n) n=10000000; var nom=parseInt(n).toLocaleString('id-ID'); var p=document.getElementById('pengirim').value; var box=document.getElementById('notif'); box.style.display='block'; box.innerHTML='<b>'+b+'</b> • Baru saja<br><br>Saldo masuk <b>Rp '+nom+'</b><br><span style=\"font-size:12px;color:#555\">Dari: '+p+' - Berhasil! Screenshot!</span>'; if(navigator.vibrate) navigator.vibrate(200);">💸 BUAT NOTIF - PENCET!</button>
+<div id="notif"></div></div>
+</div>
+
+<!-- SEHAT -->
+<div class="page" id="p5">
+<div class="box" style="text-align:center"><b>👟 LANGKAH</b><h1 id="step" style="font-size:40px">0</h1><p id="stepInfo">0 Kalori</p>
+<button class="btn" style="background:white;color:black" onclick="var s=document.getElementById('step'); s.innerText=parseInt(s.innerText)+1; document.getElementById('stepInfo').innerText=Math.floor(parseInt(s.innerText)*0.04)+' Kalori • '+(parseInt(s.innerText)*0.0007).toFixed(2)+' km'; if(navigator.vibrate) navigator.vibrate(30);">👟 +1 LANGKAH - TAP TERUS!</button></div>
+<div class="box" style="text-align:center"><b>❤️ JANTUNG - TAP JANTUNGNYA</b><div style="font-size:60px" onclick="var b=document.getElementById('bpm'); var n=parseInt(b.innerText)||60; n=n+Math.floor(Math.random()*5); if(n>120)n=70; b.innerText=n+' BPM';">❤️</div><h2 id="bpm">70 BPM</h2><p style="color:#888;font-size:12px">Tap jantungnya, BPM berubah!</p></div>
+</div>
+
+<!-- GAME -->
+<div class="page" id="p6">
+<div class="box" style="text-align:center"><b>🎮 GAME TAP PP - MAIN!</b><p style="color:#aaa;font-size:12px;margin-top:6px">Tap PP lu secepat mungkin!</p>
+<div id="gamePP" onclick="var s=document.getElementById('score'); s.innerText=parseInt(s.innerText)+1; var c=document.getElementById('combo'); c.innerText='COMBO x'+(parseInt(s.innerText)%10+1); if(navigator.vibrate) navigator.vibrate(20);"><img src="https://github.com/vikxzy67.png"></div>
+<h1>SKOR: <span id="score">0</span></h1><p id="combo" style="color:#ff0000;font-weight:900">COMBO x1</p>
+<button class="btn" style="background:#ff0000;color:white" onclick="document.getElementById('score').innerText='0'; document.getElementById('combo').innerText='COMBO x1';">↺ RESET GAME</button>
+<p style="font-size:12px;color:#888">Dapet 50 skor? Lu jago! Screenshot kirim ke gua!</p></div>
+<div class="box"><b>✨ ANIMASI - PENCET!</b><div id="animBox"></div>
+<button class="btn" style="background:#ff5722;color:white;margin-top:10px" onclick="ledakAnim()">☄️ LEDAKAN METEOR - PENCET!</button>
+<button class="btn" style="background:#ff0080;color:white" onclick="ledakAnim()">🎆 KEMBANG API - PENCET!</button>
+<p style="font-size:12px;color:#888;text-align:center">Pencet, langsung meledak di kotak atas!</p></div>
+</div>
+
+</div>
+
+<script>
+function mainBug(tipe){
+  var no = document.getElementById('nomor').value;
+  if(!no) no = "62858xxxx";
+  var pesan = document.getElementById('pesan').value;
+  if(!pesan) pesan = "kena bug vikzycrash";
+  // EFEK LANGSUNG: goyang + flash + geter
+  document.body.classList.add('shake');
+  document.body.classList.add('flash');
+  if(navigator.vibrate) navigator.vibrate([200,100,200]);
+  setTimeout(function(){ document.body.classList.remove('shake'); document.body.classList.remove('flash'); }, 500);
+  var h = document.getElementById('hasilBug');
+  h.style.display = 'block';
+  document.getElementById('judulBug').innerText = "MENGIRIM " + tipe + "...";
+  document.getElementById('isiBug').innerText = "Ke " + no + " - Pesan: " + pesan;
+  setTimeout(function(){
+    document.getElementById('judulBug').innerText = "😂 KENA PRANK!";
+    document.getElementById('isiBug').innerText = "Tenang, ini cuma prank. Ga ada yang kekirim ke " + no + ". Tapi HP lu tadi geter kan? Itu efeknya!";
+    if(navigator.vibrate) navigator.vibrate(300);
+  }, 900);
+}
+function mainGps(){
+  var no = document.getElementById('nomorGps').value;
+  if(!no) no = "62858xxxx";
+  document.getElementById('map').style.display = 'block';
+  var list = ["Palangkaraya, Kalteng","Jakarta, Monas","Surabaya","Bandung","Medan","Banjarmasin"];
+  var pilih = list[Math.floor(Math.random()*list.length)];
+  var x = Math.random()*80+10;
+  var y = Math.random()*70+10;
+  document.getElementById('dot').style.left = x + "%";
+  document.getElementById('dot').style.top = y + "%";
+  var inf = document.getElementById('infoGps');
+  inf.style.display = 'block';
+  inf.innerHTML = "<b>TARGET:</b> " + no + "<br><b>LOKASI:</b> " + pilih + "<br><b>STATUS:</b> <span style='color:#00ff00'>● BERGERAK</span><br><span style='color:#888;font-size:12px'>Titik merahnya gerak kan? Itu GPS-nya!</span>";
+  if(navigator.vibrate) navigator.vibrate(100);
+}
+function ledakAnim(){
+  var box = document.getElementById('animBox');
+  box.innerHTML = '';
+  var colors = ['#ff0000','#ffeb3b','#00ff00','#00bcd4','#ff00ff','#fff'];
+  for(var i=0;i<40;i++){
+    var d = document.createElement('div');
+    d.className = 'animDot';
+    d.style.background = colors[Math.floor(Math.random()*colors.length)];
+    d.style.left = '50%';
+    d.style.top = '50%';
+    d.style.transition = '1s';
+    box.appendChild(d);
+    (function(el){
+      setTimeout(function(){
+        el.style.left = (Math.random()*90) + '%';
+        el.style.top = (Math.random()*90) + '%';
+        el.style.opacity = '0';
+      }, 50);
+    })(d);
+  }
+  if(navigator.vibrate) navigator.vibrate(100);
+}
+</script>
+</body>
+</html>
